@@ -1,1 +1,2 @@
-Welcome to the bioinformatics_exam3 wiki!
+# Bioinformatics Exam 3: Genome Assembly!
+
