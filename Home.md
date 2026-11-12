@@ -9,7 +9,9 @@ For this project, I am going to help Zane with gene annotation of the male green
 
 ## Input information
 Citation for the genome publication: Zane's brain/notes
+
 Path to genome:
+
 Path to RNAseq:
 
 ## Tools used
