@@ -1,21 +1,22 @@
 # Bioinformatics Exam 3: Annotation!
 
-For this project, I am going to help Zane with gene annotation of the male greenish ash genome (_Fraxinus pennsylvanica_), which is individual pe-62. 
+For this project, I am going to help Zane with genome annotation of a blue ash using SwissProt (Viridiplantae) and Ragnarok. This will help us understand what best practices are for which protein evidence to use in annotation. Is a well-documented database or RNA from that organism better for gene annotation?
 
 **Deliverables**: wiki documentation, stats table (nucleotide vs. protein completeness), basic annotation summary (gene count, mean gene length, mean exons per gene), and reflection.
 
-**Working directory**: `/lustre/isaac24/scratch/mquigg1/green_ash_male_annotation`
+**Working directory**: `/lustre/isaac24/scratch/mquigg1/blue_ash_annotation`
 *I will move this to UTK0032 when we free up storage.
 
 ## Input information
 Citation for the genome publication: Zane's brain/notes
 
-Path to genome:
-
-Path to RNAseq:
+Path to the data: `/lustre/isaac24/proj/UTK0032/TSIP_ash/QUAD-15_Reannotation_Marne`
 
 ## Tools used
 [RAGNAROK](https://github.com/ryandkuster/ragnarok)
+
+## Building the SwissProt Database
+
 
 ## Ragnarock Gene Annotation
 ```
