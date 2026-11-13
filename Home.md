@@ -4,18 +4,20 @@ For this project, I am going to help Zane with genome annotation of a blue ash u
 
 **Deliverables**: wiki documentation, stats table (nucleotide vs. protein completeness), basic annotation summary (gene count, mean gene length, mean exons per gene), and reflection.
 
+## Set Up
+
 **Working directory**: `/lustre/isaac24/scratch/mquigg1/blue_ash_annotation`
 *I will move this to UTK0032 when we free up storage.
 
-## Input information
+### Input information
 Citation for the genome publication: Zane's brain/notes
 
 Path to the data: `/lustre/isaac24/proj/UTK0032/TSIP_ash/QUAD-15_Reannotation_Marne`
 
-## Tools used
+### Tools used
 [RAGNAROK](https://github.com/ryandkuster/ragnarok)
 
-## Building the SwissProt Database
+### Building the SwissProt Database
 
 Download the files:
 ```
