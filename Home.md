@@ -17,6 +17,31 @@ Path to the data: `/lustre/isaac24/proj/UTK0032/TSIP_ash/QUAD-15_Reannotation_Ma
 
 ## Building the SwissProt Database
 
+Download the files:
+```
+mkdir 00.protein_refs
+wget -O 00.protein_refs/uniprot_sprot.fasta.gz ftp://ftp.uniprot.org/pub/databases/uniprot/current_release/knowledgebase/complete/uniprot_sprot.fasta.gz
+gunzip 00.protein_refs/uniprot_sprot.fasta.gz
+```
+
+Build the database:
+```
+#pull the config files
+cp /lustre/isaac24/scratch/mquigg1/blue_ash_annotation/00.ragnarok/ragnarok/assets/template_entap* .
+mv template_entap_run.params entap_run.params
+mv template_entap_config.ini entap_config.ini
+
+#build the database
+mkdir entap_db
+
+apptainer exec -B $PWD docker://plantgenomics/entap:2.3.0 \
+    EnTAP \
+        --config \
+        --run-ini ./entap_run.params \
+        --entap-ini ./entap_config.ini \
+        --out-dir entap_db \
+        -t 24 
+```
 
 ## Ragnarock Gene Annotation
 ```
