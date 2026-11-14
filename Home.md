@@ -54,34 +54,47 @@ apptainer exec -B $PWD docker://plantgenomics/entap:2.3.0 \
 #SBATCH --qos=long
 #SBATCH --nodes=1
 #SBATCH --ntasks=2
-#SBATCH --time=5-00:00:00
-#SBATCH --error=job.e%J
-#SBATCH --output=job.o%J
+#SBATCH --time=3-00:00:00
+#SBATCH --error=outfiles/job.e%J
+#SBATCH --output=outfiles/job.o%J
 
-SCRATCHDIR=< path to a directory to store singularity cache >
+eval "$(conda shell.bash hook)"
+conda activate ragnarok
 
+# Check versions
+nextflow -version
+apptainer --version
+
+# Tweak nextflow garbage collection
 export NXF_OPTS="-Xms500M -Xmx2G"
 export NXF_ANSI_LOG=false
-SCRATCHDIR= <path to scratch for singularity>
 
-nextflow run ~/nextflow/ragnarok/main.nf \
-    --publish_dir     < path to results location > \
-    --genome          < path to genome in fasta > \
-    --cds             < path to cds fasta file > \
-    --protein         < path to protein (aa) fasta file > \
-    --ill             < path to directory that immediately contains all R1/R2 fastqs > \
-    --pb              < path to directory that immediately contains all long read fastqs > \
-    --mask_helixer    < true or false or consensus > \
-    --mask_tool       < edta or hite > \
-    --skip_qc         < bool > \
-    --skip_trim       < bool > \
-    --nlrs            < bool > \
-    --ipscan          < path to interproscan directory > \
-    --genemark        < path to prepared genemark directory (see `optional files` section) > \
-    --design          < tsv file with expected gff files and weights for mikado > \
-    --scoring         < path to mikado scoring file (e.g., plant.yaml) > \
-    --homology        < path to homology fasta file (e.g., uniprot for you phylum )> \
-    -profile slurm,custom \
+# Set tempdir
+SCRATCHDIR="/lustre/isaac24/scratch/$USER/ragnarok_temp"
+export APPTAINER_CACHEDIR=$SCRATCHDIR
+export APPTAINER_TMPDIR=$SCRATCH
+
+# Run ragnarok
+nextflow run /lustre/isaac24/scratch/mquigg1/blue_ash_annotation/00.ragnarok/ragnarok/main.nf \
+    --publish_dir "/lustre/isaac24/scratch/mquigg1/blue_ash_annotation/01.raganrok_output" \
+    --genome "/lustre/isaac24/scratch/mquigg1/blue_ash_annotation/01.genome/QUAD-15_Reannotation_Marne/quad15_v-T-B.H.C.C.A.A.FINAL.hap1.fasta" \
+    --cds "/lustre/isaac24/scratch/mquigg1/blue_ash_annotation/01.genome/QUAD-15_Reannotation_Marne/pe57_v-T-B.H.C.C.A.A_diploid.cds.fna" \
+    --protein "/lustre/isaac24/scratch/mquigg1/blue_ash_annotation/00.protein_refs/uniprot_sprot.fasta" \
+    --ill "/lustre/isaac24/scratch/mquigg1/blue_ash_annotation/01.genome/QUAD-15_Reannotation_Marne/RNAseq/Fquadrangulata" \
+    --nlrs false \
+    --perform_masking true \
+    --mask_helixer consensus \
+    --mask_tool hite \
+    --skip_qc true \
+    --skip_trim false \
+    --design "/lustre/isaac24/scratch/mquigg1/blue_ash_annotation/01.genome/QUAD-15_Reannotation_Marne/mikado_consensus_conf.tsv" \
+    --scoring "/lustre/isaac24/scratch/mquigg1/blue_ash_annotation/00.ragnarok/ragnarok/assets/plant_microexon_filter.yaml" \
+    --homology "/lustre/isaac24/scratch/mquigg1/blue_ash_annotation/00.protein_refs/uniprot_sprot.fasta" \
+    --contam "insecta,fungi,bacteria" \
+    --entap_db "/lustre/isaac24/scratch/mquigg1/blue_ash_annotation/00.protein_refs/entap_db" \
+    --entap_run "/lustre/isaac24/scratch/mquigg1/blue_ash_annotation/00.protein_refs/entap_config.ini" \
+    --final_prefix "quad15_marnes-version" \
+    -profile local,sixteen \
     -resume
 ```
 
