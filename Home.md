@@ -1,6 +1,6 @@
 # Bioinformatics Exam 3: Annotation!
 
-For this project, I am going to help Zane with genome annotation of a blue ash using SwissProt (Viridiplantae) and Ragnarok. This will help us understand what best practices are for which protein evidence to use in annotation. Is a well-documented database or RNA from that organism better for gene annotation?
+For this project, I am going to help Zane with genome annotation of a blue ash using SwissProt (Viridiplantae) for protein evidence and RAGNAROK for assembly. This will help us understand what best practices are for which protein evidence to use in annotation. Is a well-documented database from a model species or RNA from that species better for gene annotation?
 
 **Deliverables**: wiki documentation, stats table (nucleotide vs. protein completeness), basic annotation summary (gene count, mean gene length, mean exons per gene), and reflection.
 
@@ -28,21 +28,22 @@ gunzip 00.protein_refs/uniprot_sprot.fasta.gz
 
 Build the database:
 ```
-#pull the config files
+#grab the files
 cp /lustre/isaac24/scratch/mquigg1/blue_ash_annotation/00.ragnarok/ragnarok/assets/template_entap* .
 mv template_entap_run.params entap_run.params
 mv template_entap_config.ini entap_config.ini
 
-#build the database
-mkdir entap_db
+#make the directory
+mkdir -p entap_db
 
+#build the database
 apptainer exec -B $PWD docker://plantgenomics/entap:2.3.0 \
     EnTAP \
         --config \
         --run-ini ./entap_run.params \
         --entap-ini ./entap_config.ini \
         --out-dir entap_db \
-        -t 24 
+        -t 100
 ```
 
 ## Ragnarock Gene Annotation
@@ -76,7 +77,7 @@ export APPTAINER_TMPDIR=$SCRATCH
 
 # Run ragnarok
 nextflow run /lustre/isaac24/scratch/mquigg1/blue_ash_annotation/00.ragnarok/ragnarok/main.nf \
-    --publish_dir "/lustre/isaac24/scratch/mquigg1/blue_ash_annotation/01.raganrok_output" \
+    --publish_dir "/lustre/isaac24/scratch/mquigg1/blue_ash_annotation/02.ragnarok_again" \
     --genome "/lustre/isaac24/scratch/mquigg1/blue_ash_annotation/01.genome/QUAD-15_Reannotation_Marne/quad15_v-T-B.H.C.C.A.A.FINAL.hap1.fasta" \
     --cds "/lustre/isaac24/scratch/mquigg1/blue_ash_annotation/01.genome/QUAD-15_Reannotation_Marne/pe57_v-T-B.H.C.C.A.A_diploid.cds.fna" \
     --protein "/lustre/isaac24/scratch/mquigg1/blue_ash_annotation/00.protein_refs/uniprot_sprot.fasta" \
@@ -92,11 +93,22 @@ nextflow run /lustre/isaac24/scratch/mquigg1/blue_ash_annotation/00.ragnarok/rag
     --homology "/lustre/isaac24/scratch/mquigg1/blue_ash_annotation/00.protein_refs/uniprot_sprot.fasta" \
     --contam "insecta,fungi,bacteria" \
     --entap_db "/lustre/isaac24/scratch/mquigg1/blue_ash_annotation/00.protein_refs/entap_db" \
-    --entap_run "/lustre/isaac24/scratch/mquigg1/blue_ash_annotation/00.protein_refs/entap_config.ini" \
     --final_prefix "quad15_marnes-version" \
     -profile local,sixteen \
     -resume
 ```
+
+## Results
+
+### Busco Comparison
+| Metric | (Marne's Version) | (Zane's Version) |
+|---|---|---|
+| Complete BUSCOs (C) | 1990 (98.2%) | 2006 (99.01%) |
+| Complete and single-copy (S) | 1376 (67.9%) | 1256 (61.99%) |
+| Complete and duplicated (D) | 614 (30.3%) | 750 (37.02%) |
+| Fragmented (F) | 14 (0.7%) | 16 (0.79%) |
+| Missing (M) | 22 (1.1%) | 4 (0.20%) |
+| Total BUSCO groups searched | 2026 | 2026 |
 
 ## Conceptual Questions
 Where do your nucleotide and protein compleasm results disagree? What does a gene that is complete at the nucleotide level but missing or fragmented at the protein level tell you — about your assembly, about Helixer, or about both?
