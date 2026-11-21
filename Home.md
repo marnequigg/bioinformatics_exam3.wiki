@@ -17,14 +17,7 @@ Path to the data: `/lustre/isaac24/proj/UTK0032/TSIP_ash/QUAD-15_Reannotation_Ma
 ### Tools used
 [RAGNAROK](https://github.com/ryandkuster/ragnarok)
 
-### Building the SwissProt Database
-
-Download the files:
-```
-mkdir 00.protein_refs
-wget -O 00.protein_refs/uniprot_sprot.fasta.gz ftp://ftp.uniprot.org/pub/databases/uniprot/current_release/knowledgebase/complete/uniprot_sprot.fasta.gz
-gunzip 00.protein_refs/uniprot_sprot.fasta.gz
-```
+### Building the EnTap Database
 
 Build the database:
 ```
