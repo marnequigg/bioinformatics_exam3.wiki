@@ -8,13 +8,13 @@ For this project, I am going to help Zane with genome annotation of a blue ash u
 *I will move this to UTK0032 when we free up storage.
 
 ### Input information
-Species: _Fraxinus quadrangulata_
+**Species**: _Fraxinus quadrangulata_
 
-Ploidy: Diploid
+**Ploidy**: Diploid
 
-Citation for the genome publication: Zane's brain/notes
+**Citation for the genome publication**: Zane's brain/notes
 
-Path to the data: `/lustre/isaac24/proj/UTK0032/TSIP_ash/QUAD-15_Reannotation_Marne`
+**Path to the data**: `/lustre/isaac24/proj/UTK0032/TSIP_ash/QUAD-15_Reannotation_Marne`
 
 ### Tools used
 [RAGNAROK](https://github.com/ryandkuster/ragnarok)
@@ -95,7 +95,7 @@ nextflow run /lustre/isaac24/scratch/mquigg1/blue_ash_annotation/00.ragnarok/rag
 
 ## Results
 
-### Busco Comparison
+### BUSCO Comparison
 | Metric | (Marne's Version) | (Zane's Version) |
 |---|---|---|
 | Complete BUSCOs (C) | 1990 (98.2%) | 2006 (99.01%) |
@@ -105,7 +105,7 @@ nextflow run /lustre/isaac24/scratch/mquigg1/blue_ash_annotation/00.ragnarok/rag
 | Missing (M) | 22 (1.1%) | 4 (0.20%) |
 | Total BUSCO groups searched | 2026 | 2026 |
 
-## Reflection
+### Reflection
 The goal of this comparison is to determine if using more specific protein evidence increases the quality of a genome annotation. Here, I used RAGNAROK to annotate the genome of _Fraxinus quadragulata_. Previously, Zane Smith (you've probably heard of him before) used deep RNA-seq data from _F. quadrangulata_ as protein evidence, whereas I used the SwissProt protein database. The SwissProt database is mostly comprised of _Arabidopsis_. Since both used the same genome annotation, I can directly compare how more-specific protein evidence can impact the annotation.
 
 First, the number of complete BUSCOs varies slightly. MV has 0.9% less complete BUSCOs, for a total of 16 compared to ZV which has 14. I am quite shocked at how small the difference is here, I hypothesized that the less-specific protein evidence would have many fewer complete BUSCOs. The largest deviation between the levels of protein evidence is apparent in the complete and single copy as well as the complete and duplicated categories. MV has ~6% more complete and single copy genes, but ZV has ~7% more complete and duplicated genes. This may be due to the Helixer’s ability to identify paralogs. More protein evidence may have been able to prevent the collapsing of some paralogs during annotation. Fragmentation is very similar (<1% difference) across both versions. Another notable comparison is MV has 1.1% missing, and ZV has 0.20% missing. While these are both fairly low numbers compared to most plant genome assemblies, the discrepancy here further highlights the utility of more-specific protein evidence.
