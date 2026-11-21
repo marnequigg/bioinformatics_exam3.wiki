@@ -2,8 +2,6 @@
 
 For this project, I am going to help Zane with genome annotation of a blue ash using SwissProt (Viridiplantae) for protein evidence and RAGNAROK for assembly. This will help us understand what best practices are for which protein evidence to use in annotation. Is a well-documented database from a model species or RNA from that species better for gene annotation?
 
-**Deliverables**: wiki documentation, stats table (nucleotide vs. protein completeness), basic annotation summary (gene count, mean gene length, mean exons per gene), and reflection.
-
 ## Set Up
 
 **Working directory**: `/lustre/isaac24/scratch/mquigg1/blue_ash_annotation`
