@@ -10,6 +10,10 @@ For this project, I am going to help Zane with genome annotation of a blue ash u
 *I will move this to UTK0032 when we free up storage.
 
 ### Input information
+Species: _Fraxinus quadrangulata_
+
+Ploidy: Diploid
+
 Citation for the genome publication: Zane's brain/notes
 
 Path to the data: `/lustre/isaac24/proj/UTK0032/TSIP_ash/QUAD-15_Reannotation_Marne`
@@ -103,9 +107,7 @@ nextflow run /lustre/isaac24/scratch/mquigg1/blue_ash_annotation/00.ragnarok/rag
 | Missing (M) | 22 (1.1%) | 4 (0.20%) |
 | Total BUSCO groups searched | 2026 | 2026 |
 
-## Conceptual Questions
-Where do your nucleotide and protein compleasm results disagree? What does a gene that is complete at the nucleotide level but missing or fragmented at the protein level tell you — about your assembly, about Helixer, or about both?
-How reasonable does your Helixer annotation look? Use your gene count and structure summary, compared against the published annotation for your species, to support your answer.
-How could you use the assembly and the annotation together in your own research? Be specific about the question you would ask and which output you would actually need.
+## Reflection
+The goal of this comparison is to determine if using more specific protein evidence increases the quality of a genome annotation. Here, I used RAGNAROK to annotate the genome of _Fraxinus quadragulata_. Previously, Zane Smith (you've probably heard of him before) used deep RNA-seq data from _F. quadrangulata_ as protein evidence, whereas I used the SwissProt protein database. The SwissProt database is largely comprised of Arabidopsis. Since both used the same genome annotation, I can directly compare how more-specific protein evidence can impact the annotation.
 
 
